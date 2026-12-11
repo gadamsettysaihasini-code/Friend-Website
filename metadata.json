@@ -1,0 +1,6 @@
+{
+  "name": "INTERACTUP — Beyond Connections",
+  "description": "Discover opportunities. Build skills. Connect with people. Create impact. An editorial digital experience for InteractUp's youth leadership, speaking, and peer-circle community.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

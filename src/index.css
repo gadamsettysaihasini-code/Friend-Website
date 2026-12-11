@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0B1220;
+  --color-navy-elevated: #141D30;
+  --color-electric: #375CFF;
+  --color-electric-dark: #2547D8;
+  --color-cream: #F6F4EF;
+  --color-cream-deep: #EAE6DC;
+  --color-lime: #C7F36B;
+  --color-coral: #FF8066;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-editorial: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0B1220;
+    color: #0B1220;
+    scroll-padding-top: 4.5rem;
+    overflow-x: clip;
+    max-width: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-editorial {
+    font-family: var(--font-editorial);
+    font-optical-sizing: auto;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #375CFF;
+    outline-offset: 2px;
+  }
+}
+
+/* Architectural Swiss grid textures */
+.swiss-grid-light {
+  background-image: linear-gradient(to right, rgba(11, 18, 32, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 18, 32, 0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.swiss-grid-dark {
+  background-image: linear-gradient(to right, rgba(246, 244, 239, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 244, 239, 0.065) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Subtle magazine print grain overlay on dark editorial poster surfaces */
+.editorial-grain {
+  background-image: radial-gradient(rgba(246, 244, 239, 0.07) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Kinetic editorial ribbon marquee */
+@keyframes editorial-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-editorial-marquee {
+  display: flex;
+  width: max-content;
+  animation: editorial-marquee 34s linear infinite;
+}
+
+.animate-editorial-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Tactile Swiss architectural corner ticks */
+.corner-ticks {
+  background-image:
+    linear-gradient(to right, currentColor 10px, transparent 10px),
+    linear-gradient(to bottom, currentColor 10px, transparent 10px),
+    linear-gradient(to left, currentColor 10px, transparent 10px),
+    linear-gradient(to bottom, currentColor 10px, transparent 10px),
+    linear-gradient(to right, currentColor 10px, transparent 10px),
+    linear-gradient(to top, currentColor 10px, transparent 10px),
+    linear-gradient(to left, currentColor 10px, transparent 10px),
+    linear-gradient(to top, currentColor 10px, transparent 10px);
+  background-position: top left, top left, top right, top right, bottom left, bottom left, bottom right, bottom right;
+  background-size: 12px 1px, 1px 12px;
+  background-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-editorial-marquee {
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
